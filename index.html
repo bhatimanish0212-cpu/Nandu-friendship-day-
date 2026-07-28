@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>💙 Nandu Friendship Gift 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+
+background:linear-gradient(135deg,#081223,#102c54,#081223);
+
+color:white;
+
+overflow-x:hidden;
+
+}
+
+/* Animated Stars */
+
+.stars{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background-image:
+
+radial-gradient(white 1px,transparent 1px),
+
+radial-gradient(#5ecbff 1px,transparent 1px);
+
+background-size:80px 80px;
+
+opacity:.25;
+
+animation:moveStars 60s linear infinite;
+
+z-index:-2;
+
+}
+
+@keyframes moveStars{
+
+0%{transform:translateY(0);}
+
+100%{transform:translateY(-300px);}
+
+}
+
+/* Intro */
+
+#intro{
+
+position:fixed;
+
+width:100%;
+
+height:100%;
+
+background:#040b17;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+z-index:999;
+
+animation:introHide 2s ease forwards;
+
+animation-delay:5s;
+
+}
+
+#intro h1{
+
+font-size:48px;
+
+color:#8ed8ff;
+
+text-shadow:0 0 20px #00bfff;
+
+animation:glow 2s infinite alternate;
+
+}
+
+#intro p{
+
+margin-top:20px;
+
+font-size:18px;
+
+letter-spacing:3px;
+
+}
+
+@keyframes glow{
+
+from{
+
+text-shadow:0 0 10px #00bfff;
+
+}
+
+to{
+
+text-shadow:0 0 40px #00bfff;
+
+}
+
+}
+
+@keyframes introHide{
+
+to{
+
+opacity:0;
+
+visibility:hidden;
+
+}
+
+}
+
+/* Hero */
+
+.hero{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+text-align:center;
+
+}
+
+.card{
+
+max-width:750px;
+
+padding:40px;
+
+border-radius:30px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(15px);
+
+box-shadow:0 0 40px rgba(0,191,255,.25);
+
+border:1px solid rgba(255,255,255,.12);
+
+}
+
+.card h2{
+
+font-size:45px;
+
+margin-bottom:20px;
+
+color:#8ed8ff;
+
+}
+
+.card p{
+
+font-size:18px;
+
+line-height:1.9;
+
+color:#efefef;
+
+}
+
+.btn{
+
+margin-top:35px;
+
+padding:15px 40px;
+
+border:none;
+
+border-radius:40px;
+
+background:#16b6ff;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+.btn:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 25px #16b6ff;
+
+}
+
+/* Floating Hearts */
+
+.heart{
+
+position:fixed;
+
+bottom:-50px;
+
+animation:heartMove 8s linear forwards;
+
+pointer-events:none;
+
+}
+
+@keyframes heartMove{
+
+0%{
+
+transform:translateY(0) rotate(0deg);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh) rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div id="intro">
+
+<h1>Welcome Nandu 💙</h1>
+
+<p>A Special Surprise Made With Friendship...</p>
+
+</div>
+
+<section class="hero">
+
+<div class="card">
+
+<h2>Dear Nandu ❤️</h2>
+
+<p>
+
+Some people become friends...
+
+Some become family...
+
+You are one of those beautiful people.
+
+This website is made only for you.
+
+Every page of this gift carries memories,
+
+love,
+
+care,
+
+and the promise that
+
+our friendship will always remain special.
+
+</p>
+
+<button class="btn" onclick="startJourney()">
+
+Start The Journey ✨
+
+</button>
+
+</div>
+
+</section>
+<!-- ============================= -->
+<!-- MEMORY GALLERY -->
+<!-- ============================= -->
+
+<style>
+
+.gallery{
+
+padding:80px 20px;
+
+text-align:center;
+
+}
+
+.gallery h2{
+
+font-size:40px;
+
+color:#8ed8ff;
+
+margin-bottom:40px;
+
+}
+
+.gallery-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+max-width:1000px;
+
+margin:auto;
+
+}
+
+.photo-card{
+
+background:rgba(255,255,255,.08);
+
+padding:10px;
+
+border-radius:25px;
+
+backdrop-filter:blur(12px);
+
+transition:.4s;
+
+}
+
+.photo-card:hover{
+
+transform:translateY(-10px) scale(1.04);
+
+box-shadow:0 0 30px #00bfff;
+
+}
+
+.photo-card img{
+
+width:100%;
+
+border-radius:18px;
+
+display:block;
+
+}
+
+.photo-card p{
+
+margin-top:10px;
+
+font-size:16px;
+
+color:white;
+
+}
+
+/* Letter */
+
+.letter{
+
+padding:90px 20px;
+
+display:flex;
+
+justify-content:center;
+
+}
+
+.letter-box{
+
+max-width:800px;
+
+background:rgba(255,255,255,.08);
+
+padding:40px;
+
+border-radius:30px;
+
+backdrop-filter:blur(12px);
+
+box-shadow:0 0 25px rgba(0,191,255,.2);
+
+}
+
+.letter-box h2{
+
+text-align:center;
+
+color:#8ed8ff;
+
+margin-bottom:25px;
+
+font-size:38px;
+
+}
+
+.letter-box p{
+
+font-size:18px;
+
+line-height:2;
+
+text-align:center;
+
+}
+
+</style>
+
+<section class="gallery">
+
+<h2>📸 Our Beautiful Memories</h2>
+
+<div class="gallery-grid">
+
+<div class="photo-card">
+<img src="images/photo1.jpg">
+<p>Our First Memory ❤️</p>
+</div>
+
+<div class="photo-card">
+<img src="images/photo2.jpg">
+<p>Best Smile 😊</p>
+</div>
+
+<div class="photo-card">
+<img src="images/photo3.jpg">
+<p>Forever Friends 💙</p>
+</div>
+
+<div class="photo-card">
+<img src="images/photo4.jpg">
+<p>Unforgettable Moments ✨</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="letter">
+
+<div class="letter-box">
+
+<h2>💌 A Letter For You</h2>
+
+<p>
+
+Dear Nandu,
+
+Some friendships never fade.
+
+No matter how busy life becomes,
+
+true friends always stay connected.
+
+Thank you for every smile,
+
+every laugh,
+
+every memory,
+
+and every moment.
+
+This little website is just a reminder
+
+that you are an important part of my life.
+
+May our friendship always stay strong.
+
+❤️ Forever Friends ❤️
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ============================= -->
+<!-- FRIENDSHIP PROMISES -->
+<!-- ============================= -->
+
+<style>
+
+.promise-section{
+
+padding:90px 20px;
+
+text-align:center;
+
+}
+
+.promise-section h2{
+
+font-size:40px;
+
+color:#8ed8ff;
+
+margin-bottom:45px;
+
+}
+
+.promise-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+gap:25px;
+
+max-width:1100px;
+
+margin:auto;
+
+}
+
+.promise-card{
+
+background:rgba(255,255,255,.08);
+
+padding:30px;
+
+border-radius:25px;
+
+backdrop-filter:blur(15px);
+
+transition:.4s;
+
+border:1px solid rgba(255,255,255,.1);
+
+}
+
+.promise-card:hover{
+
+transform:translateY(-12px);
+
+box-shadow:0 0 30px #00bfff;
+
+}
+
+.promise-card h3{
+
+font-size:50px;
+
+margin-bottom:15px;
+
+}
+
+.promise-card p{
+
+font-size:17px;
+
+line-height:1.8;
+
+}
+
+/* Surprise Box */
+
+.surprise{
+
+padding:100px 20px;
+
+text-align:center;
+
+}
+
+.surprise button{
+
+padding:18px 40px;
+
+font-size:20px;
+
+border:none;
+
+border-radius:50px;
+
+background:#00bfff;
+
+color:white;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+.surprise button:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 30px #00bfff;
+
+}
+
+#secret{
+
+display:none;
+
+margin-top:35px;
+
+font-size:24px;
+
+line-height:2;
+
+color:#8ed8ff;
+
+animation:fadeIn 1s;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+</style>
+
+<section class="promise-section">
+
+<h2>🤝 Our Friendship Promises</h2>
+
+<div class="promise-grid">
+
+<div class="promise-card">
+
+<h3>💙</h3>
+
+<p>I promise to always support you whenever you need me.</p>
+
+</div>
+
+<div class="promise-card">
+
+<h3>😊</h3>
+
+<p>I promise to make you smile even on your hardest days.</p>
+
+</div>
+
+<div class="promise-card">
+
+<h3>🌍</h3>
+
+<p>No matter where life takes us, our friendship will stay forever.</p>
+
+</div>
+
+<div class="promise-card">
+
+<h3>✨</h3>
+
+<p>Every memory with you will always be special.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="surprise">
+
+<h2 style="margin-bottom:30px;color:#8ed8ff;">
+🎁 One Last Surprise
+</h2>
+
+<button onclick="showGift()">
+
+Open Surprise ❤️
+
+</button>
+
+<div id="secret">
+
+💙 Thank You Nandu 💙
+
+<br><br>
+
+No matter what happens,
+
+you'll always be one of the most special people in my life.
+
+<br><br>
+
+❤️ Forever Friends ❤️
+
+</div>
+
+</section>
+
+<!-- ============================= -->
+<!-- BACKGROUND MUSIC -->
+<!-- ============================= -->
+
+<audio id="bgMusic" loop>
+    <source src="music/sangrahiyo.mp3" type="audio/mpeg">
+</audio>
+
+<footer style="padding:50px 20px;text-align:center;background:#07111f;margin-top:80px;">
+
+<h2 style="color:#8ed8ff;">💙 Made With Love 💙</h2>
+
+<p style="margin-top:15px;font-size:17px;line-height:1.8;">
+
+This website was specially created for Nandu.
+
+<br>
+
+Thank you for being such an amazing friend.
+
+<br><br>
+
+Forever Friends ❤️
+
+</p>
+
+</footer>
+
+<script>
+
+function startJourney(){
+
+document.getElementById("bgMusic").play();
+
+window.scrollTo({
+
+top:window.innerHeight,
+
+behavior:"smooth"
+
+});
+
+}
+
+function showGift(){
+
+document.getElementById("secret").style.display="block";
+
+}
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💙";
+
+heart.className="heart";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},8000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+
+</html>
